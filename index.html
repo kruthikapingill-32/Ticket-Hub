@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket Hub | Support Ticket System</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <nav class="sidebar">
+
+        <div class="brand">
+            🎫 Ticket Hub
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="#dashboard"><i class="fas fa-home"></i> Dashboard</a></li>
+            <li><a href="#tickets"><i class="fas fa-ticket-alt"></i> Tickets</a></li>
+            <li><a href="#create-ticket"><i class="fas fa-plus-circle"></i> Create Ticket</a></li>
+            <li><a href="#knowledge-base"><i class="fas fa-book"></i> Knowledge Base</a></li>
+            <li><a href="#agents"><i class="fas fa-users"></i> Agents</a></li>
+            <li><a href="#reports"><i class="fas fa-chart-bar"></i> Reports</a></li>
+        </ul>
+
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Top Bar -->
+        <header class="top-bar">
+            <h2>Support Ticket System</h2>
+            <div class="user-info">
+                <i class="fas fa-user-circle"></i>
+                <span>Admin</span>
+            </div>
+        </header>
+
+        <!-- Dashboard -->
+        <section id="dashboard">
+
+            <h1>Dashboard Overview</h1>
+            <p>Welcome to Ticket Hub!</p>
+
+            <div class="stats-container">
+
+                <div class="stat-card">
+                    <i class="fas fa-ticket-alt"></i>
+                    <h3>Total Tickets</h3>
+                    <h2 id="totalTickets">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <i class="fas fa-folder-open"></i>
+                    <h3>Open Tickets</h3>
+                    <h2 id="openTickets">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>Resolved Tickets</h3>
+                    <h2 id="resolvedTickets">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <h3>High Priority</h3>
+                    <h2 id="highPriority">0</h2>
+                </div>
+
+            </div>
+
+            <h2>Recent Tickets</h2>
+            <div id="recentTickets"></div>
+
+        </section>
+
+        <!-- Ticket List -->
+        <section id="tickets">
+
+            <h1>All Support Tickets</h1>
+
+            <div class="filter-container">
+
+                <input type="text" id="searchTicket"
+                placeholder="Search tickets...">
+
+                <select id="statusFilter">
+                    <option value="all">All Status</option>
+                    <option value="new">New</option>
+                    <option value="in-progress">In Progress</option>
+                    <option value="on-hold">On Hold</option>
+                    <option value="resolved">Resolved</option>
+                    <option value="closed">Closed</option>
+                </select>
+
+                <select id="priorityFilter">
+                    <option value="all">All Priority</option>
+                    <option value="critical">Critical</option>
+                    <option value="high">High</option>
+                    <option value="medium">Medium</option>
+                    <option value="low">Low</option>
+                </select>
+
+            </div>
+
+            <div id="ticketList"></div>
+
+        </section>
+
+        <!-- Create Ticket -->
+        <section id="create-ticket">
+
+            <h1>Create New Ticket</h1>
+
+            <form id="ticketForm">
+
+                <label>Ticket Subject</label>
+                <input type="text" id="subject"
+                placeholder="Enter ticket subject" required>
+
+                <label>Description</label>
+                <textarea id="description"
+                placeholder="Describe your issue" required></textarea>
+
+                <label>Priority</label>
+                <select id="priority" required>
+                    <option value="">Select Priority</option>
+                    <option value="critical">Critical</option>
+                    <option value="high">High</option>
+                    <option value="medium">Medium</option>
+                    <option value="low">Low</option>
+                </select>
+
+                <label>Category</label>
+                <select id="category" required>
+                    <option value="">Select Category</option>
+                    <option value="Account">Account</option>
+                    <option value="Technical">Technical</option>
+                    <option value="Billing">Billing</option>
+                    <option value="Feature">Feature Request</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <label>Created By</label>
+                <input type="text" id="createdBy"
+                placeholder="Enter customer name" required>
+
+                <button type="submit">Create Ticket</button>
+
+            </form>
+
+        </section>
+
+        <!-- Ticket Details -->
+        <section id="ticket-details">
+
+            <h1>Ticket Details</h1>
+            <div id="ticketDetails">
+                <p>Select a ticket from the ticket list to view details.</p>
+            </div>
+
+        </section>
+
+        <!-- Knowledge Base -->
+        <section id="knowledge-base">
+
+            <h1>Knowledge Base</h1>
+
+            <div class="knowledge-container">
+
+                <div class="knowledge-card">
+                    <h3>How to reset your password?</h3>
+                    <p>Open the login page and select Forgot Password to reset your password.</p>
+                </div>
+
+                <div class="knowledge-card">
+                    <h3>How to contact support?</h3>
+                    <p>Create a new support ticket and our team will assist you.</p>
+                </div>
+
+                <div class="knowledge-card">
+                    <h3>How to check ticket status?</h3>
+                    <p>Visit the Tickets section to check your ticket status.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Agents -->
+        <section id="agents">
+
+            <h1>Support Agents</h1>
+            <div id="agentList"></div>
+
+        </section>
+
+        <!-- Reports -->
+        <section id="reports">
+
+            <h1>Ticket Reports</h1>
+
+            <div class="report-container">
+                <div class="report-card">
+                    <h3>Total Tickets</h3>
+                    <h2 id="reportTotal">0</h2>
+                </div>
+
+                <div class="report-card">
+                    <h3>Resolved Tickets</h3>
+                    <h2 id="reportResolved">0</h2>
+                </div>
+
+                <div class="report-card">
+                    <h3>Pending Tickets</h3>
+                    <h2 id="reportPending">0</h2>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
